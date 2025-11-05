@@ -19,28 +19,32 @@
     @stack('head')
 </head>
 <body class="font-sans antialiased">
-    <div class="min-h-screen">
-        {{-- Top navigation --}}
-        @include('layouts.navigation')
+<div class="min-h-screen">
+    {{-- Top navigation --}}
+    @include('layouts.navigation')
 
-        {{-- Optional page heading slot --}}
-        @hasSection('header')
-            <header class="bg-white shadow">
-                <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                    @yield('header')
-                </div>
-            </header>
-        @endif
+    {{-- Optional page heading slot --}}
+    @hasSection('header')
+        <header class="bg-white shadow">
+            <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                @yield('header')
+            </div>
+        </header>
+    @endif
 
-        {{-- Page Content --}}
-        <main>
-            @yield('content')
-        </main>
+    {{-- Page Content --}}
+    <main>
+        @yield('content')
+    </main>
 
-        <footer>
-            <p>Ac {{ date('Y') }} Digitaal Museum</p>
-        </footer>
-    </div>
+    <footer>
+        <p>© {{ date('Y') }} Digitaal Museum</p>
+    </footer>
+</div>
+
+{{-- Page-level scripts from views (e.g., quiz modal JS) --}}
+@stack('scripts')
 </body>
 </html>
+
 

@@ -14,8 +14,11 @@ return new class extends Migration
         Schema::create('expositions', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('category');
-            $table->text('description')->nullable();
+            $table->string('slug')->unique();
+            $table->string('category'); // 'geschiedenis', 'figuren', 'gevechten'
+            $table->unsignedInteger('order')->default(1); // volgorde binnen de category
+            $table->text('summary')->nullable();
+            $table->text('content')->nullable();
             $table->string('image')->nullable();
             $table->string('year')->nullable();
             $table->timestamps();
