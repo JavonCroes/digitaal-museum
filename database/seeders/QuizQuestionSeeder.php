@@ -9,18 +9,11 @@ use Faker\Factory as Faker;
 
 class QuizQuestionSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $faker = Faker::create();
 
-        // wipe old if you want a clean slate
-        // DB::table('quiz_questions')->truncate();
-
         foreach (Exposition::all() as $expo) {
-            // seed 6 questions per exposition if it has none yet
             $already = DB::table('quiz_questions')
                 ->where('exposition_id', $expo->id)
                 ->count();

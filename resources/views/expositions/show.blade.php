@@ -17,12 +17,10 @@
         <img src="{{ asset($exposition->image) }}" alt="{{ $exposition->title }}">
 
         <div class="description">
-            {{-- Oud veld (oude seeders) --}}
             @if(!empty($exposition->description))
                 <p>{!! nl2br(e($exposition->description)) !!}</p>
             @endif
 
-            {{-- Nieuwe velden --}}
             @if(!empty($exposition->summary))
                 <h2>Samenvatting</h2>
                 <p>{!! nl2br(e($exposition->summary)) !!}</p>
@@ -34,7 +32,6 @@
             @endif
         </div>
 
-        {{-- 📊 Resultaten / stats box --}}
         @if(isset($stats))
             <div class="results-card">
                 <h3>📊 Laatste resultaten</h3>
@@ -93,7 +90,6 @@
         </a>
     @endif
 
-    {{-- QUIZ MODAL --}}
     <div id="quizModal" class="modal hidden" aria-hidden="true">
         <div class="modal-backdrop" data-close-quiz></div>
 
@@ -134,7 +130,6 @@
                 document.body.classList.remove('overflow-hidden');
             }
 
-            // Open + POST to start quiz
             openBtn.addEventListener('click', async () => {
                 openModal();
                 modalBody.innerHTML = '<div class="modal-loading">Laden…</div>';
@@ -151,7 +146,6 @@
                 }
             });
 
-            // Close modal (backdrop / X / Esc)
             modal.addEventListener('click', (e) => {
                 if (e.target.matches('[data-close-quiz]')) closeModal();
             });
@@ -159,7 +153,6 @@
                 if (!modal.classList.contains('hidden') && e.key === 'Escape') closeModal();
             });
 
-            // Submit inside modal
             modal.addEventListener('submit', async (e) => {
                 const form = e.target;
                 if (!form.matches('#quizForm')) return;

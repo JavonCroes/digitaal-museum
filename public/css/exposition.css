@@ -28,7 +28,6 @@
     color: #555;
 }
 
-/* back link default */
 .back-button a {
     text-decoration: none;
     color: #2563eb;
@@ -36,7 +35,7 @@
 }
 .back-button a:hover { text-decoration: underline; }
 
-/* === Exposition side arrows === */
+/* navigatsie opdr */
 .expo-nav {
     position: fixed !important;
     top: 50%;
@@ -68,7 +67,7 @@
     .expo-nav svg { width: 20px; height: 20px; }
 }
 
-/* Modal shell */
+/* Modal */
 .modal.hidden { display: none; }
 .modal { position: fixed; inset: 0; z-index: 10000; }
 .modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.6); }
@@ -87,7 +86,7 @@
 .modal-close:hover { color: #000; }
 .modal-body { padding: 18px 20px; }
 
-/* Quiz form */
+/* Quiz */
 .quiz-form .quiz-intro { margin-bottom: 12px; color: #333; }
 .quiz-q { margin: 14px 0 18px; border: 1px solid #e5e7eb; padding: 12px 12px 8px; border-radius: 8px; }
 .quiz-q legend { padding: 0 6px; font-weight: 600; }
@@ -102,7 +101,6 @@
 
 .modal-loading, .modal-error { padding: 24px; text-align: center; }
 
-/* ===== Extra tweaks ===== */
 body.overflow-hidden { overflow: hidden; }
 .modal-body img, .modal-body video, .modal-body .q-text { max-width: 100%; height: auto; word-wrap: break-word; }
 .q-options label { padding: 6px 8px; border-radius: 6px; }
@@ -121,18 +119,18 @@ body.overflow-hidden { overflow: hidden; }
 }
 .btn-quiz:hover { background:#1e40af; }
 
-/* ===== bottom-left / bottom-right buttons inside the white card ===== */
+/* knoppen */
 .actions {
     margin-top: 40px;
     display: flex;
-    justify-content: space-between;   /* spread to left & right */
+    justify-content: space-between;
     align-items: center;
-    padding: 0 10px;                  /* keeps them inside the card */
+    padding: 0 10px;
     gap: 12px;
-    flex-wrap: wrap;                  /* stack on tiny screens */
+    flex-wrap: wrap;
 }
 
-.actions .back-button { margin: 0; }  /* kill old top margin */
+.actions .back-button { margin: 0; }
 .actions .btn-quiz,
 .actions .back-button a {
     padding: 10px 20px;

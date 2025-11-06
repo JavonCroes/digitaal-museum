@@ -7,23 +7,19 @@
 
     <title>@yield('title', config('app.name', 'Digitaal Museum'))</title>
 
-    <!-- Fonts -->
+
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-    <!-- Global CSS -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
-    {{-- Per-page CSS/JS can be injected from views --}}
     @yield('head')
     @stack('head')
 </head>
 <body class="font-sans antialiased">
 <div class="min-h-screen">
-    {{-- Top navigation --}}
     @include('layouts.navigation')
 
-    {{-- Optional page heading slot --}}
     @hasSection('header')
         <header class="bg-white shadow">
             <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
@@ -32,7 +28,7 @@
         </header>
     @endif
 
-    {{-- Page Content --}}
+
     <main>
         @yield('content')
     </main>
@@ -42,7 +38,6 @@
     </footer>
 </div>
 
-{{-- Page-level scripts from views (e.g., quiz modal JS) --}}
 @stack('scripts')
 </body>
 </html>
