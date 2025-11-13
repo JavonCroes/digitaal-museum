@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ExpositionController;
+use App\Http\Controllers\AdminController;
 
 
 // Homepage
@@ -24,3 +25,8 @@ Route::get('/expositie/{id}', [ExpositionController::class, 'show'])->name('expo
 
 require __DIR__.'/auth.php';
 
+// Admin routes (authenticated + admin-only)
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('dashboard');
+    Route::resource('expositions', AdminController::class)->except(['show']);
+});

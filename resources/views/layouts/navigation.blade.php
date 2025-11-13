@@ -13,6 +13,13 @@
             <li>
                 <a href="{{ route('gevechten') }}" class="{{ request()->routeIs('gevechten') ? 'active' : '' }}">Gevechten</a>
             </li>
+            @auth
+                @if(auth()->user()->is_admin)
+                    <li>
+                        <a href="{{ route('admin.dashboard') }}" class="{{ request()->is('admin*') ? 'active' : '' }}">Admin</a>
+                    </li>
+                @endif
+            @endauth
         </ul>
     </nav>
 </header>

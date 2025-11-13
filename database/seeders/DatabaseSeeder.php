@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             QuizQuestionSeeder::class,
             QuizScoreSeeder::class,
             AiChatSeeder::class,
+            AdminUserSeeder::class,
         ]);
     }
 }

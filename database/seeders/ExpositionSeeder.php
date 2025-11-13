@@ -89,7 +89,17 @@ class ExpositionSeeder extends Seeder
         ];
 
         foreach ($expositions as $expo) {
-            Exposition::create($expo);
+            Exposition::updateOrCreate(
+                [
+                    'title' => $expo['title'],
+                    'category' => $expo['category'],
+                ],
+                [
+                    'year' => $expo['year'] ?? null,
+                    'image' => $expo['image'] ?? null,
+                    'description' => $expo['description'] ?? null,
+                ]
+            );
         }
     }
 }
