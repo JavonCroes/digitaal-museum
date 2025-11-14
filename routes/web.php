@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ExpositionController;
+use App\Http\Controllers\AIController;
 use App\Http\Controllers\AdminController;
 
 
@@ -30,3 +31,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/', [AdminController::class, 'index'])->name('dashboard');
     Route::resource('expositions', AdminController::class)->except(['show']);
 });
+
+// AI-Gids route
+Route::post('/ai/ask', [AIController::class, 'ask'])->name('ai.ask');
